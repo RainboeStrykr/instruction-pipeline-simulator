@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instruction Pipeline Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Instruction Pipeline Simulator</h1>
+        
+        <div class="controls">
+            <div class="input-group">
+                <label for="instructions">Instructions (one per line):</label>
+                <textarea id="instructions" rows="6" placeholder="ADD R1, R2, R3&#10;SUB R4, R5, R6&#10;MUL R7, R8, R9&#10;DIV R10, R11, R12&#10;LOAD R13, 100&#10;STORE R14, 200"></textarea>
+            </div>
+            
+            <div class="input-group">
+                <label for="stages">Number of Pipeline Stages:</label>
+                <input type="number" id="stages" min="2" max="8" value="5">
+            </div>
+            
+            <div class="input-group">
+                <label for="stageNames">Stage Names (comma-separated):</label>
+                <input type="text" id="stageNames" value="Fetch,Decode,Execute,Memory,Writeback" placeholder="IF,ID,EX,MEM,WB">
+            </div>
+            
+            <div class="button-group">
+                <button id="startBtn">Start Simulation</button>
+                <button id="stepBtn" disabled>Next Cycle</button>
+                <button id="resetBtn">Reset</button>
+                <button id="autoBtn" disabled>Auto Run</button>
+            </div>
+        </div>
+
+        <div class="simulation-info">
+            <div class="cycle-counter">Cycle: <span id="cycleCount">0</span></div>
+            <div class="status">Status: <span id="status">Ready</span></div>
+        </div>
+
+        <div id="pipelineContainer" class="pipeline-container">
+            <!-- Pipeline visualization will be generated here -->
+        </div>
+
+        <div class="legend">
+            <h3>Legend:</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color active"></div>
+                    <span>Active Instruction</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color completed"></div>
+                    <span>Completed Stage</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color empty"></div>
+                    <span>Empty Stage</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
